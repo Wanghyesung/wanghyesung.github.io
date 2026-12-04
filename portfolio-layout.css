@@ -242,3 +242,19 @@ html {scroll-padding-top:calc(var(--bar-height) + 14px)}
   #essays.essay-slides{max-width:none;display:grid}
   #essays.essay-slides .essay[hidden]{display:block}
 }
+
+.intro-meta {margin-top:40px}
+@media(min-width:1140px){
+  .topbar {grid-template-columns:minmax(0,1fr) auto minmax(0,1.36fr)}
+  .topbar .nav {gap:18px}
+}
+@media(min-width:831px){
+  .project-layout {grid-template-columns:minmax(0,1fr) clamp(224px,19vw,264px)}
+  .project-index {padding-left:14px}
+  .project-index h3 {font-size:17px;margin-bottom:10px}
+  .project-index a {grid-template-columns:84px minmax(0,1fr);gap:10px;padding:6px 7px 6px 9px;margin-bottom:4px}
+  .project-index a span {font-size:15px}
+}
+@media(max-width:620px){
+  .intro-meta {margin-top:31px}
+}
