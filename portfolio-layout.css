@@ -388,14 +388,14 @@ button.thumb:hover img {transform:scale(1.035)}
   display:grid;
   grid-template-columns:repeat(7,minmax(0,1fr));
   gap:0;
-  margin:12px 0 10px;
+  margin:18px 0 10px;
 }
 .milestone-line {
   position:absolute;
   top:0;
   left:0;
   width:100%;
-  height:100px;
+  height:143px;
   overflow:visible;
   pointer-events:none;
 }
@@ -407,8 +407,8 @@ button.thumb:hover img {transform:scale(1.035)}
   flex-direction:column;
   align-items:center;
   min-width:0;
-  min-height:143px;
-  padding:105px 2px 3px;
+  min-height:190px;
+  padding:148px 2px 3px;
   border:0;
   background:transparent;
   color:var(--muted);
@@ -418,13 +418,13 @@ button.thumb:hover img {transform:scale(1.035)}
 }
 .milestone-icon {
   position:absolute;
-  top:calc(var(--point-height) - 47px);
+  top:calc(var(--point-height) - 57px);
   left:50%;
   transform:translateX(-50%);
   display:grid;
   place-items:center;
-  width:37px;
-  height:37px;
+  width:46px;
+  height:46px;
   border:1px solid var(--line);
   border-radius:8px;
   background:var(--mint);
@@ -435,31 +435,33 @@ button.thumb:hover img {transform:scale(1.035)}
 .milestone-icon.mark-unity {background:#fff}
 .milestone-icon img {display:block;width:100%;height:100%;object-fit:cover}
 .milestone-icon.mark-unity img {object-fit:contain;padding:5px}
-.milestone-icon svg {width:21px;height:21px}
+.milestone-icon svg {width:25px;height:25px}
 .milestone-dot {
   position:absolute;
   top:var(--point-height);
   left:50%;
-  width:9px;
-  height:9px;
+  width:11px;
+  height:11px;
   transform:translate(-50%,-50%);
   border-radius:50%;
   border:2px solid var(--teal);
   background:var(--paper);
 }
-.milestone-year {font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.milestone-caption {font-size:11px;font-weight:650;margin-top:2px;white-space:nowrap}
-.milestone-point:hover,.milestone-point[aria-pressed=true] {color:var(--teal)}
-.milestone-point[aria-pressed=true] .milestone-dot {background:var(--teal)}
-.milestone-point[aria-pressed=true] .milestone-icon {border-color:var(--teal);box-shadow:0 0 0 2px var(--mint)}
-.intro-milestones .active-milestone {margin:0}
-.active-milestone::before,.active-milestone li::before {display:none}
-.active-milestone li,.active-milestone li:last-child {margin:0;align-items:center;border-radius:5px;border:1px solid var(--line);background:var(--mint)}
-.active-milestone li .timeline-age {padding:0 0 0 6px;text-align:center;color:var(--teal)}
-.active-milestone li p,.active-milestone li:last-child p {background:transparent;border:0}
+.milestone-year {font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.milestone-caption {font-size:12px;font-weight:650;margin-top:3px;white-space:nowrap}
+.milestone-point:hover,.milestone-point[aria-expanded=true],.milestone-point:last-of-type {color:var(--teal)}
+.milestone-point[aria-expanded=true] .milestone-dot,.milestone-point:last-of-type .milestone-dot {background:var(--teal)}
+.milestone-point:hover .milestone-icon,.milestone-point[aria-expanded=true] .milestone-icon {border-color:var(--teal);box-shadow:0 0 0 2px var(--mint)}
+.milestone-note {position:absolute;z-index:4;width:max-content;max-width:min(250px,100%);padding:7px 10px;border:1px solid var(--line);border-radius:5px;background:var(--paper);box-shadow:0 4px 14px #172e4029;line-height:1.45;word-break:keep-all}
+.milestone-note strong,.milestone-note small {display:block}
+.milestone-note strong {font-size:14px}
+.milestone-note small {font-size:12px;color:var(--muted);margin-top:2px}
+@media(min-width:831px){
+  .portfolio-intro {grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(29px,4vw,64px)}
+}
 @media(max-width:470px){
-  .milestone-icon {width:31px;height:31px;top:calc(var(--point-height) - 41px)}
+  .milestone-icon {width:37px;height:37px;top:calc(var(--point-height) - 47px)}
   .milestone-caption {display:none}
-  .milestone-year {font-size:11px}
-  .milestone-point {min-height:129px}
+  .milestone-year {font-size:12px}
+  .milestone-point {min-height:172px}
 }
