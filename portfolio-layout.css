@@ -260,3 +260,7 @@ html {scroll-padding-top:calc(var(--bar-height) + 14px)}
 }
 
 .resume-portrait {display:block;width:132px;height:170px;object-fit:cover;border-radius:5px;margin-bottom:16px}
+
+.essay-paragraph-block>.study-metric {margin:8px 0 5px}
+.essay-paragraph-block>.study-metric figcaption {line-height:1.4}
+.essay-paragraph-block>.study-metric p {margin:5px 0 0;font-size:13px;line-height:1.5}
