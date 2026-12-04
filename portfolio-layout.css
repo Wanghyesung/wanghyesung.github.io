@@ -258,3 +258,5 @@ html {scroll-padding-top:calc(var(--bar-height) + 14px)}
 @media(max-width:620px){
   .intro-meta {margin-top:31px}
 }
+
+.resume-portrait {display:block;width:132px;height:170px;object-fit:cover;border-radius:5px;margin-bottom:16px}
