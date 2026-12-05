@@ -12,7 +12,15 @@ const input = dialog.querySelector('#document-page');
 const total = dialog.querySelector('#document-count');
 const prev = dialog.querySelector('#document-prev');
 const next = dialog.querySelector('#document-next');
-let loading, pdf, renderTask, documentVersion=0, pageVersion=0, page=1, drawnWidth=0;
+let loading, pdf, renderTask, documentVersion=0, pageVersion=0, page=1, drawnSize;
+
+function contentSize() {
+  const style = getComputedStyle(viewport);
+  return {
+    width:viewport.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-1,
+    height:viewport.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)-1
+  };
+}
 
 function showStatus(message) {
   status.hidden = !message;
@@ -61,16 +69,18 @@ async function drawPage() {
     try {await oldRender.promise;} catch {}
   }
   if(draw!==pageVersion) return;
-  const width=Math.max(200,viewport.clientWidth-26);
-  drawnWidth=width;
+  const size=contentSize();
+  if(size.width<=0 || size.height<=0) return;
+  drawnSize=size;
+  sheet.setAttribute('aria-busy','true');
   try {
     const pdfPage=await doc.getPage(page);
     if(draw!==pageVersion) return;
     const natural=pdfPage.getViewport({scale:1});
-    const view=pdfPage.getViewport({scale:Math.min(1.5,width/natural.width)});
+    const view=pdfPage.getViewport({scale:Math.min(1.5,size.width/natural.width,size.height/natural.height)});
     const pixelRatio=Math.min(window.devicePixelRatio||1,2);
-    canvas.width=Math.round(view.width*pixelRatio);
-    canvas.height=Math.round(view.height*pixelRatio);
+    canvas.width=Math.ceil(view.width*pixelRatio);
+    canvas.height=Math.ceil(view.height*pixelRatio);
     sheet.style.width=view.width+'px';
     sheet.style.height=view.height+'px';
     canvas.setAttribute('aria-label',dialog.querySelector('h2').textContent+' '+page+'쪽');
@@ -90,13 +100,14 @@ async function drawPage() {
     }
   } catch(error) {
     if(draw===pageVersion && error.name!=='RenderingCancelledException') showStatus('페이지를 불러오지 못했습니다.');
+  } finally {
+    if(draw===pageVersion) sheet.setAttribute('aria-busy','false');
   }
 }
 function changePage(value) {
   if(!pdf || !Number.isFinite(value)) return;
   page=Math.min(pdf.numPages, Math.max(1, Math.trunc(value)));
   updateControls();
-  viewport.scrollTop=0;
   drawPage();
 }
 export function closePdf() {
@@ -107,11 +118,12 @@ export function closePdf() {
   loading=null;
   pdf=null;
   page=1;
-  drawnWidth=0;
+  drawnSize=null;
   canvas.width=1;
   canvas.height=1;
   sheet.style.width='0';
   sheet.style.height='0';
+  sheet.setAttribute('aria-busy','false');
   links.replaceChildren();
   updateControls();
 }
@@ -142,6 +154,8 @@ dialog.addEventListener('keydown',e=>{
   changePage(page+(e.key==='ArrowLeft'?-1:1));
 });
 new ResizeObserver(()=>{
-  if(!pdf || !dialog.open || Math.abs(viewport.clientWidth-26-drawnWidth)<3) return;
+  if(!pdf || !dialog.open) return;
+  const size=contentSize();
+  if(drawnSize && size.width===drawnSize.width && size.height===drawnSize.height) return;
   drawPage();
 }).observe(viewport);
