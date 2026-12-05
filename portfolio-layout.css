@@ -99,9 +99,6 @@ html {scroll-padding-top:calc(var(--bar-height) + 14px)}
 .portfolio-intro h1,.portfolio-intro h2 {
   margin:0 0 15px;color:var(--ink);font-size:clamp(22px,2.05vw,30px);font-weight:800;letter-spacing:-.055em;line-height:1.35
 }
-.development-history>p {
-  font-size:16px;line-height:1.8;color:var(--muted);margin:0 0 23px;max-width:36em
-}
 .development-timeline {
   --age-width:65px;
   --rail-gap:13px;
@@ -322,22 +319,16 @@ html {scroll-padding-top:calc(var(--bar-height) + 14px)}
 
 .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [hidden] {display:none!important}
-.intro-role {font-weight:700;color:var(--teal);font-size:14px;margin:0 0 4px}
-.portfolio-intro .development-history h1 {font-size:clamp(33px,4vw,53px);margin:0 0 11px}
-.intro-milestones {margin:17px 0 0}
+.intro-identity {display:flex;align-items:center;gap:clamp(15px,2.4vw,28px)}
+.intro-portrait {display:block;flex:none;width:clamp(88px,9.5vw,128px);height:auto;border-radius:8px}
+.intro-role {margin:0;color:var(--teal);font-size:clamp(.875rem,1.4vw,1.0625rem);font-weight:700;word-break:keep-all}
+.portfolio-intro .development-history h1 {font-size:clamp(33px,4vw,53px);margin:0 0 4px}
+.intro-summary {max-width:35em;margin:15px 0 0;color:var(--ink);font-size:1rem;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+.intro-milestones {margin:20px 0 0}
 .intro-milestones .development-timeline {margin-top:8px;--age-width:78px}
 .intro-milestones .timeline-age {font-variant-numeric:tabular-nums}
 .intro-meta {margin-top:19px}
 .home-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:12px}
-.intro-work {margin-top:23px}
-.intro-work-link {display:block;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--mint);color:var(--ink)}
-.intro-work-link:hover {border-color:var(--teal);text-decoration:none}
-.intro-work-heading {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 10px;margin-bottom:9px}
-.intro-work-heading h2 {margin:0;font-size:1rem;line-height:1.4;letter-spacing:0}
-.intro-work-heading span {color:var(--teal);font-size:.875rem;font-weight:700}
-.intro-work-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 9px;margin:0;padding:0;list-style:none}
-.intro-work-steps img {display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:4px}
-.intro-work-steps span {display:block;margin-top:5px;font-size:.875rem;font-weight:700;line-height:1.45;word-break:keep-all}
 .preview-action,.document-dialog button {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);padding:6px 11px;font-size:14px;font-weight:700;white-space:nowrap}
 .preview-action:hover,.document-dialog button:hover {border-color:var(--teal);color:var(--teal)}
 .preview-action svg {width:18px;height:18px}
