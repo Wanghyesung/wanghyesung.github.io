@@ -292,6 +292,12 @@ html {scroll-padding-top:calc(var(--bar-height) + 14px)}
 .essay-profiler figcaption {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:8px 10px;font-size:.875rem;line-height:1.45}
 .essay-profiler figcaption span {color:var(--teal);font-weight:700}
 .essay-evidence .study-metric {margin:0}
+.topic-content > :is(.essay-project-strip,.essay-profiler,.essay-code-links) {margin-block-start:12px}
+.essay-code-links {display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.essay-code-links li {min-width:0;max-width:100%}
+.essay-code-links a {display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 9px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--teal);font-size:.875rem;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.essay-code-links svg {width:16px;height:16px}
+.essay-code-links a:hover {border-color:var(--teal);text-decoration:underline}
 @media(max-width:830px){
   .project-index{overflow:visible;max-height:none}
 }
@@ -304,6 +310,11 @@ html {scroll-padding-top:calc(var(--bar-height) + 14px)}
   .video-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
   .home-actions .iconlink{font-size:13px}
   .essay-metrics{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+  .essay-project-strip {grid-template-columns:1fr}
+  .essay-project-strip a {grid-template-columns:minmax(0,35%) 1fr;align-items:center;column-gap:9px}
+  .essay-project-strip img {grid-row:span 2;margin:0}
 }
 @media print{
   .essay-tabs,.essay-nav,.video-collection{display:none!important}
