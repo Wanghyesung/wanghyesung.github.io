@@ -279,7 +279,6 @@ html {scroll-padding-top:calc(var(--bar-height) + 14px)}
 .essay-metrics span,.essay-metrics strong{display:block}
 .essay-metrics span{color:var(--muted);font-size:14px}
 .essay-metrics strong{font-size:18px;color:var(--teal);margin-top:2px}
-.essay-evidence {display:grid;gap:10px;margin:0 0 20px;max-width:48rem}
 .essay-project-strip,.essay-ai-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .essay-project-strip a,.essay-ai-steps li {display:grid;align-content:start;gap:3px;min-width:0;border:1px solid var(--line);border-radius:5px;background:var(--mint);color:var(--ink);padding:8px;word-break:keep-all;overflow-wrap:anywhere}
 .essay-project-strip a:hover {border-color:var(--teal);text-decoration:none}
@@ -291,8 +290,8 @@ html {scroll-padding-top:calc(var(--bar-height) + 14px)}
 .essay-profiler img {display:block;width:100%;height:auto}
 .essay-profiler figcaption {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:8px 10px;font-size:.875rem;line-height:1.45}
 .essay-profiler figcaption span {color:var(--teal);font-weight:700}
-.essay-evidence .study-metric {margin:0}
-.topic-content > :is(.essay-project-strip,.essay-profiler,.essay-code-links) {margin-block-start:12px}
+.topic-content > :is(.essay-project-strip,.essay-profiler,.essay-ai-steps,.essay-code-links) {margin-block-start:12px}
+.topic-content > .study-metric {margin:12px 0 0}
 .essay-code-links {display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .essay-code-links li {min-width:0;max-width:100%}
 .essay-code-links a {display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 9px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--teal);font-size:.875rem;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
