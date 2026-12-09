@@ -343,8 +343,9 @@ button.gallery-video {padding:0;border:0;background:transparent;text-align:left}
 button.thumb {display:block;width:100%;padding:0;border:0;text-align:left;color:white}
 button.thumb:hover img {transform:scale(1.035)}
 .movie-stage video {width:100%;aspect-ratio:16/9;display:block;border-radius:4px;background:#101521}
-.movie-stage .preview-action {margin-top:12px}
-.movie-error {font-size:14px;color:var(--muted);margin:8px 0}
+.movie-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.movie-actions .preview-action:disabled {opacity:.45;cursor:default}
+.movie-status {font-size:14px;color:var(--muted);margin:8px 0}
 .document-dialog {width:min(1250px,calc(100% - 30px));height:min(910px,calc(100dvh - 40px));max-height:none;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
 .document-dialog[open] {display:flex;flex-direction:column;overflow:hidden}
 .document-dialog::backdrop {background:#0b17299c}
