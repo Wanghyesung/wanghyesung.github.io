@@ -279,6 +279,19 @@ html {scroll-padding-top:calc(var(--bar-height) + 14px)}
 .essay-metrics span,.essay-metrics strong{display:block}
 .essay-metrics span{color:var(--muted);font-size:14px}
 .essay-metrics strong{font-size:18px;color:var(--teal);margin-top:2px}
+.essay-evidence {display:grid;gap:10px;margin:0 0 20px;max-width:48rem}
+.essay-project-strip,.essay-ai-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.essay-project-strip a,.essay-ai-steps li {display:grid;align-content:start;gap:3px;min-width:0;border:1px solid var(--line);border-radius:5px;background:var(--mint);color:var(--ink);padding:8px;word-break:keep-all;overflow-wrap:anywhere}
+.essay-project-strip a:hover {border-color:var(--teal);text-decoration:none}
+.essay-project-strip img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:3px;margin-bottom:3px}
+.essay-project-strip strong,.essay-ai-steps strong {color:var(--teal);font-size:.9375rem;line-height:1.4}
+.essay-project-strip span,.essay-ai-steps span {color:var(--muted);font-size:.875rem;line-height:1.45}
+.essay-ai-steps {margin:0;padding:0;list-style:none}
+.essay-profiler {margin:0;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--mint)}
+.essay-profiler img {display:block;width:100%;height:auto}
+.essay-profiler figcaption {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:8px 10px;font-size:.875rem;line-height:1.45}
+.essay-profiler figcaption span {color:var(--teal);font-weight:700}
+.essay-evidence .study-metric {margin:0}
 @media(max-width:830px){
   .project-index{overflow:visible;max-height:none}
 }
@@ -315,10 +328,6 @@ html {scroll-padding-top:calc(var(--bar-height) + 14px)}
 }
 
 .resume-portrait {display:block;width:132px;height:170px;object-fit:cover;border-radius:5px;margin-bottom:16px}
-
-.essay-paragraph-block>.study-metric {margin:8px 0 5px}
-.essay-paragraph-block>.study-metric figcaption {line-height:1.4}
-.essay-paragraph-block>.study-metric p {margin:5px 0 0;font-size:13px;line-height:1.5}
 
 .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [hidden] {display:none!important}
