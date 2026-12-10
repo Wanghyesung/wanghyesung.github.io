@@ -49,8 +49,7 @@ function controlsLink(anchor, annotation, doc) {
     anchor.target='_blank';
     anchor.rel='noopener noreferrer';
     const url = new URL(annotation.url);
-    const host = new URL('https://wanghyesung.github.io/').host;
-    if (url.host===host && (/^#(?:video|document)-/.test(url.hash) || url.hash==='#videos')) {
+    if (url.origin===location.origin && (/^#(?:video|document)-/.test(url.hash) || url.hash==='#videos')) {
       anchor.target='_self';
       anchor.href=url.hash;
       anchor.addEventListener('click',()=>dialog.close());

@@ -419,7 +419,7 @@ const projectPriority=['orbital','maple','nomorepotion','dark','team','dnf','cha
 projects.sort((a,b)=>projectPriority.indexOf(a.id)-projectPriority.indexOf(b.id));
 const icon=n=>`<svg aria-hidden="true"><use href="#${['projects','resume','videos'].includes(n) ? 'icon-'+n : n}"/></svg>`;
 const documents = {
-  full: {file:'WangHyesung_Portfolio.pdf?v=20261210-button-style',name:'왕혜성_포트폴리오.pdf',label:'전체 포트폴리오'},
+  full: {file:'WangHyesung_Portfolio.pdf?v=20261210-parity',name:'왕혜성_포트폴리오.pdf',label:'전체 포트폴리오'},
   cs: {file:'Portfolio_CSharp.pdf',name:'왕혜성_CSharp_기술문서.pdf',label:'C# 기술 문서'},
   cpp: {file:'Portfolio_CPP.pdf',name:'왕혜성_CPP_기술문서.pdf',label:'C++ 기술 문서'}
 };
@@ -427,7 +427,7 @@ const documentButton = (kind,label,cls='') => `<button type="button" class="prev
 const videoButton = p => `<button type="button" class="gallery-video" data-video="${p.id}">${icon('play')}<span>영상 보기</span></button>`;
 const link=(url,n,label,cls='')=>`<a class="iconlink ${n} ${cls}" href="${url}" ${url.startsWith('http')?'target="_blank" rel="noopener noreferrer"':''} aria-label="${label}${url.startsWith('http')?' — 새 창':''}">${icon(n)}<span>${label}</span></a>`;
 const embeddedThumbnails={"orbital": "media/projects/orbital.webp", "maple": "media/projects/maple.webp", "dark": "media/projects/dark.webp", "team": "media/projects/team.webp", "dnf": "media/projects/dnf.webp", "chat": "media/projects/chat.webp"};
-const localVideos = new Set(['orbital','maple','dark','team','dnf','chat']);
+const localVideos = new Set(['orbital','maple','dark','team','dnf','chat','nomorepotion']);
 const hasVideo = p => localVideos.has(p.id);
 const thumb = p => {
   const preview = `<img src="${projectImage(p)}" alt="" loading="lazy"><span class="play">${icon('play')}</span>`;
@@ -626,7 +626,7 @@ function showDocument(kind) {
   documentDialog.querySelector('.document-tabs').hidden = kind==='full';
   documentDialog.querySelectorAll('.document-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.document===kind)));
   if (!documentDialog.open) documentDialog.showModal();
-  viewerModule ??= import('./portfolio-pdf-viewer.mjs?v=20261205b');
+  viewerModule ??= import('./portfolio-pdf-viewer.mjs?v=20261210-parity');
   viewerModule.then(({openPdf})=>{
     if(documentDialog.open && documentDialog.dataset.document===kind) openPdf(file);
   }).catch(()=>{
