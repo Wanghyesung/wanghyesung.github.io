@@ -102,7 +102,7 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
   position: absolute;
   inset: auto 14px 13px;
   z-index: 1;
-  font-size: clamp(18px, 2.2vw, 26px);
+  font-size: clamp(16px, 1.7vw, 22px);
   line-height: 1.25;
   letter-spacing: -.04em;
 }
@@ -133,5 +133,5 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
   .cover-cta { min-height: 64px; font-size: 29px; }
   .cover-grid { gap: 14px; }
   .cover-card { aspect-ratio: 16 / 11; break-inside: avoid; }
-  .cover-card h2 { font-size: 21px; }
+  .cover-card h2 { font-size: 18px; }
 }
