@@ -46,7 +46,14 @@ html {scroll-padding-top:calc(var(--bar-height) + 14px)}
 .project-entry .project-study+.project-study {margin-top:8px}
 .project-entry .study-workflow ol {grid-template-columns:repeat(4,minmax(0,1fr))}
 .resume-project .resume-project-main {min-width:0}
-.resume-forward {margin:0;color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.resume-forward.preview-action {
+  min-height:48px;
+  padding:7px 14px;
+  gap:8px;
+  font-size:1.125rem;
+  line-height:1.35;
+  text-decoration:none;
+}
 #introduction {margin-top:42px}
 @media(max-width:1000px){
   .project-entry .study-workflow ol{grid-template-columns:repeat(2,minmax(0,1fr))}
